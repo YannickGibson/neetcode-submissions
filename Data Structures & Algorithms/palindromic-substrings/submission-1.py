@@ -1,0 +1,23 @@
+class Solution:
+    def countSubstrings(self, s: str) -> int:
+        res = 0
+        for i in range(len(s)):
+            l = r = i
+            while l >= 0 and r < len(s):
+                if s[l] != s[r]:
+                    break
+                res += 1
+                l -= 1
+                r += 1
+
+            if i == len(s) - 1:
+                continue
+            l, r = i, i + 1
+            while l >= 0 and r < len(s):
+                if s[l] != s[r]:
+                    break
+                res += 1
+                l -= 1
+                r += 1
+
+        return res
